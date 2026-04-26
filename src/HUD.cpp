@@ -17,38 +17,16 @@ HUD::HUD(sf::Time timeLimit)
     m_timerText.setCharacterSize(50.f);
     Reset(timeLimit);
     m_timerText.setPosition(windowWidth - m_timerText.getGlobalBounds().width - padding, 0.f);
-
-    sf::Music* music = Core::Application::GetResourceManager().GetMusic("music.wav");
-    music->setLoop(true);
-    music->play();
-
-    m_cursor.setRadius(30.f);
-    m_cursor.setFillColor(sf::Color::White);
-    m_cursor.setOutlineColor(sf::Color::Blue);
-    m_cursor.setOutlineThickness(-5.f);
-    m_cursor.setOrigin(30.f, 30.f);
 }
 
 HUD::~HUD()
 {
 }
 
-void HUD::OnEvent(Core::Event& event)
+void HUD::draw(sf::RenderTarget& target, sf::RenderStates states) const
 {
-}
-
-void HUD::OnUpdate(sf::Time ts)
-{
-    sf::Vector2f mousePos = Core::Application::Get().GetWindow().GetMousePosition();
-    m_cursor.setPosition(mousePos.x, mousePos.y);
-}
-
-void HUD::OnRender()
-{
-    auto& application = Core::Application::Get();
-    application.Draw(m_pointsText);
-    application.Draw(m_timerText);
-    application.Draw(m_cursor);
+    target.draw(m_pointsText);
+    target.draw(m_timerText);
 }
 
 void HUD::SetTimeLeft(sf::Time time)

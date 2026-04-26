@@ -41,6 +41,18 @@ public:
 
     template<typename TLayer>
     requires(std::is_base_of_v<Layer, TLayer>)
+    void PopLayer()
+    {
+        for (uint32_t i = 0; i < m_layerStack.size(); i++)
+        {
+            const auto& layer = m_layerStack[i];
+            if (auto casted = dynamic_cast<TLayer*>(layer.get()))
+                m_layerStack.erase(m_layerStack.begin() + i);
+        }
+    }
+
+    template<typename TLayer>
+    requires(std::is_base_of_v<Layer, TLayer>)
     TLayer* GetLayer()
     {
         for (const auto& layer : m_layerStack)

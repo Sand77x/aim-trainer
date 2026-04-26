@@ -9,7 +9,8 @@ src_files="src/Main.cpp \
     src/Layer.cpp \
     src/AimTrainer.cpp \
     src/HUD.cpp \
-    src/MainMenu.cpp"
+    src/MainMenu.cpp \
+    src/Overlay.cpp"
 
 (
     cd "$script_path"

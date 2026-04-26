@@ -58,7 +58,7 @@ void AimTrainer::OnUpdate(sf::Time ts)
         return;
     }
 
-    Core::Application::Get().GetLayer<HUD>()->SetTimeLeft(m_timeLeft);
+    m_hud.SetTimeLeft(m_timeLeft);
 
     m_elapsedThisInterval += ts;
     sf::Time diff = m_elapsedThisInterval - m_spec.spawnEveryMs;
@@ -73,13 +73,14 @@ void AimTrainer::OnUpdate(sf::Time ts)
     }
 }
 
-void AimTrainer::OnRender()
+void AimTrainer::OnRender(sf::RenderTarget& target, sf::RenderStates states) const
 {
-    auto& application = Core::Application::Get();
     for (const sf::CircleShape& shape : m_targets)
     {
-        application.Draw(shape);
+        target.draw(shape);
     }
+
+    target.draw(m_hud);
 }
 
 Core::EventHandled AimTrainer::OnLeftMouseButtonPressed(sf::Event& event)
@@ -100,7 +101,7 @@ Core::EventHandled AimTrainer::OnLeftMouseButtonPressed(sf::Event& event)
             m_hitSound.play();
 
             m_points++;
-            Core::Application::Get().GetLayer<HUD>()->SetPoints(m_points);
+            m_hud.SetPoints(m_points);
 
             break;
         }
@@ -134,7 +135,7 @@ void AimTrainer::Reset()
 
     m_targets.clear();
 
-    Core::Application::Get().GetLayer<HUD>()->Reset(m_timeLeft);
+    m_hud.Reset(m_timeLeft);
 }
 
 void AimTrainer::Pause()

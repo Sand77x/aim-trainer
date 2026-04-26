@@ -1,5 +1,6 @@
 #pragma once
 
+#include "HUD.hpp"
 #include "Layer.hpp"
 
 #include <SFML/Audio/Sound.hpp>
@@ -29,12 +30,13 @@ public:
 
     void OnEvent(Core::Event& event) override;
     void OnUpdate(sf::Time ts) override;
-    void OnRender() override;
 
     void Pause();
     void Resume();
     void Reset();
 private:
+    void OnRender(sf::RenderTarget& target, sf::RenderStates states) const override;
+
     Core::EventHandled OnLeftMouseButtonPressed(sf::Event& event);
     Core::EventHandled OnEscapeKeyPressed(sf::Event& event);
 
@@ -50,6 +52,8 @@ private:
     uint32_t m_points;
     sf::Sound m_hitSound;
     sf::Texture* m_targetTexture;
+
+    HUD m_hud;
 
     std::vector<sf::CircleShape> m_targets;
 

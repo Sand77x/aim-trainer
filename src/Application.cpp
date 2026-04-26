@@ -71,7 +71,7 @@ void Application::Run()
         m_window->Clear();
 
         for (const std::unique_ptr<Layer>& layer : m_layerStack)
-            layer->OnRender();
+            m_window->Draw(*layer);
 
         m_window->Update();
     }

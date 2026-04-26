@@ -1,7 +1,6 @@
 #include "Application.hpp"
-#include "AimTrainer.hpp"
-#include "HUD.hpp"
 #include "MainMenu.hpp"
+#include "Overlay.hpp"
 
 #include <SFML/Graphics/Color.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -20,16 +19,15 @@ int main() {
     appSpec.windowSpec.vsync = false;
     appSpec.windowSpec.isFullscreen = false;
 
-    AimTrainerSpec atSpec;
-    atSpec.maxTargets = 20;
-    atSpec.spawnEveryMs = sf::milliseconds(300.f);
-    atSpec.targetRadius = 80.f;
-    atSpec.timeLimitSeconds = sf::seconds(5.f);
+    /*AimTrainerSpec atSpec;*/
+    /*atSpec.maxTargets = 20;*/
+    /*atSpec.spawnEveryMs = sf::milliseconds(300.f);*/
+    /*atSpec.targetRadius = 80.f;*/
+    /*atSpec.timeLimitSeconds = sf::seconds(5.f);*/
 
     Core::Application application(appSpec);
-    application.PushLayer<AimTrainer>(atSpec);
-    /*application.PushLayer<MainMenu>();*/
-    application.PushLayer<HUD>(atSpec.timeLimitSeconds);
+    application.PushLayer<MainMenu>();
+    application.PushLayer<Overlay>();
 
 #define USING_I3
 #ifdef USING_I3
