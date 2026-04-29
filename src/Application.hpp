@@ -47,7 +47,10 @@ public:
         {
             const auto& layer = m_layerStack[i];
             if (auto casted = dynamic_cast<TLayer*>(layer.get()))
+            {
                 m_layerStack.erase(m_layerStack.begin() + i);
+                break;
+            }
         }
     }
 
